@@ -1,0 +1,504 @@
+﻿<!DOCTYPE html>
+<html lang="en" style="width:100%;height:100%;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grudge - Game Portal</title>
+
+
+<style>
+*{box-sizing:border-box;}
+body{
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+min-height:100vh;
+}
+header{
+background:#020617;
+padding:15px;
+}
+nav button{
+margin:5px;
+padding:10px 20px;
+border:none;
+background:#38bdf8;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+section{
+display:none;
+padding:20px;
+min-height:calc(100vh - 80px);
+}
+.active{
+display:block;
+}
+canvas{
+background:black;
+border:2px solid #38bdf8;
+display:block;
+margin:auto;
+}
+iframe{
+border:2px solid #38bdf8;
+display:block;
+margin:auto;
+width:100%;
+max-width:1000px;
+height:600px;
+}
+#unity-container{
+width:100%;
+max-width:1000px;
+aspect-ratio:16/9;
+margin:auto;
+}
+#unity-canvas{
+width:100%;
+height:100%;
+background:black;
+border:2px solid #38bdf8;
+}
+#game_frame{
+width:100%;
+max-width:1000px;
+aspect-ratio:16/9;
+margin:auto;
+border:2px solid #38bdf8;
+}
+.log{
+max-width:800px;
+margin:auto;
+text-align:left;
+background:#020617;
+padding:20px;
+border-radius:10px;
+}
+.log h3{
+color:#38bdf8;
+}
+#lockScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#0f172a;
+color:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:999999;
+}
+#lockScreen input{
+padding:10px;
+border:none;
+border-radius:6px;
+margin:10px;
+font-size:16px;
+autocomplete:off;
+}
+#lockScreen button{
+padding:10px 20px;
+border:none;
+background:#38bdf8;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+
+<div id="lockScreen">
+<h1>🔒 GRUDGE ACCESS</h1>
+<p>Enter Password</p>
+<input id="passInput" type="password" placeholder="Password" autocomplete="off">
+<button onclick="checkPass()">Unlock</button>
+<p id="wrongMsg" style="color:#f87171;display:none;">Wrong Password</p>
+</div>
+
+
+<header>
+<h1>🎮 GRUDGE</h1>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('snake')">Snake</button>
+<button onclick="show('pong')">Pong</button>
+<button onclick="show('clicker')">Clicker</button>
+<button onclick="show('minecraft')">Minecraft</button>
+<button onclick="show('timeshooter')">Time Shooter 3</button>
+<button onclick="show('flappy')">Flappy Bird</button>
+<button onclick="show('tetris')">Tetris</button>
+<button onclick="show('dino')">Chrome Dino</button>
+<button onclick="show('2048')">2048</button>
+<button onclick="show('fishing')">Tiny Fishing</button>
+<button onclick="show('checkers')">Checkers</button>
+<button onclick="show('updates')">Update Log</button>
+</nav>
+</header>
+
+
+<!-- HOME SECTION WITH THUMBNAILS -->
+<section id="home" class="active">
+<h2>Welcome to Grudge</h2>
+<p>Play simple browser games instantly.</p>
+
+
+<div id="gameThumbnails" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;">
+
+
+<!-- Snake Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('snake')">
+<img src="https://i.imgur.com/6N5o8nN.png" alt="Snake" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Snake</p>
+</div>
+
+
+<!-- Pong Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('pong')">
+<img src="https://i.imgur.com/fyEo9MH.png" alt="Pong" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Pong</p>
+</div>
+
+
+<!-- Clicker Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('clicker')">
+<img src="https://i.imgur.com/2k2rXyG.png" alt="Clicker" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Clicker</p>
+</div>
+
+
+<!-- Minecraft Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('minecraft')">
+<img src="https://i.imgur.com/ezfXhZV.png" alt="Minecraft" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Minecraft</p>
+</div>
+
+
+<!-- Time Shooter 3 Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('timeshooter')">
+<img src="https://i.imgur.com/ht4l3TJ.png" alt="Time Shooter 3" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Time Shooter 3</p>
+</div>
+
+
+<!-- Flappy Bird Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('flappy')">
+<img src="https://i.imgur.com/KxBl6xM.png" alt="Flappy Bird" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Flappy Bird</p>
+</div>
+
+
+<!-- Tetris Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('tetris')">
+<img src="https://i.imgur.com/1hCMN0F.png" alt="Tetris" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Tetris</p>
+</div>
+
+
+<!-- Chrome Dino Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('dino')">
+<img src="https://i.imgur.com/3X0XGwc.png" alt="Chrome Dino" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Chrome Dino</p>
+</div>
+
+
+<!-- 2048 Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('2048')">
+<img src="https://i.imgur.com/QZ6k0V6.png" alt="2048" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>2048</p>
+</div>
+
+
+<!-- Tiny Fishing Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('fishing')">
+<img src="https://i.imgur.com/DuJ4PCr.png" alt="Tiny Fishing" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Tiny Fishing</p>
+</div>
+
+
+<!-- Checkers Thumbnail -->
+<div style="width:150px;cursor:pointer;" onclick="show('checkers')">
+<img src="https://i.imgur.com/Q8k4HkY.png" alt="Checkers" style="width:100%;border:2px solid #38bdf8;border-radius:5px;">
+<p>Checkers</p>
+</div>
+
+
+</div>
+</section>
+
+
+<!-- SNAKE -->
+<section id="snake">
+<h2>Snake</h2>
+<p>Score: <span id="snakeScore">0</span></p>
+<canvas id="snakeGame" width="400" height="400"></canvas>
+</section>
+
+
+<!-- PONG -->
+<section id="pong">
+<h2>Pong</h2>
+<canvas id="pongGame" width="400" height="300"></canvas>
+</section>
+
+
+<!-- CLICKER -->
+<section id="clicker">
+<h2>Clicker Game</h2>
+<p>Score: <span id="score">0</span></p>
+<button onclick="addScore()">CLICK ME</button>
+</section>
+
+
+<!-- MINECRAFT -->
+<section id="minecraft">
+<h2>Minecraft 1.12.2</h2>
+<div id="game_frame"></div>
+</section>
+
+
+<!-- TIME SHOOTER 3 -->
+<section id="timeshooter">
+<h2>Time Shooter 3 SWAT</h2>
+<div id="unity-container">
+<canvas id="unity-canvas"></canvas>
+</div>
+</section>
+
+
+<!-- FLAPPY BIRD -->
+<section id="flappy">
+<h2>Flappy Bird</h2>
+<iframe src="https://flappybird.io"></iframe>
+</section>
+
+
+<!-- TETRIS -->
+<section id="tetris">
+<h2>Tetris</h2>
+<iframe src="https://tetris.com/play-tetris"></iframe>
+</section>
+
+
+<!-- CHROME DINO -->
+<section id="dino">
+<h2>Chrome Dino</h2>
+<iframe src="https://chromedino.com"></iframe>
+</section>
+
+
+<!-- 2048 -->
+<section id="2048">
+<h2>2048</h2>
+<iframe src="https://play2048.co"></iframe>
+</section>
+
+
+<!-- TINY FISHING -->
+<section id="fishing">
+<h2>Tiny Fishing</h2>
+<iframe src="https://tinyfishinggame.github.io/file/"></iframe>
+</section>
+
+
+<!-- CHECKERS -->
+<section id="checkers">
+<h2>Advanced Checkers (vs AI)</h2>
+<p id="turnText">Your Turn (Red)</p>
+<canvas id="checkersBoard" width="480" height="480"></canvas>
+<br>
+<button onclick="resetCheckers()">Restart Game</button>
+</section>
+
+
+<!-- UPDATE LOG -->
+<section id="updates">
+<h2>📜 Grudge Update Log</h2>
+<div class="log">
+<h3>Version 1.4</h3>
+<ul>
+<li>Added Advanced Checkers with AI</li>
+</ul>
+<h3>Version 1.3</h3>
+<ul>
+<li>Added Flappy Bird</li>
+<li>Added Tetris</li>
+<li>Added Chrome Dino</li>
+<li>Added 2048</li>
+<li>Added Tiny Fishing</li>
+</ul>
+</div>
+</section>
+
+
+<script>
+// LOCK SCREEN
+document.body.style.overflow="hidden";
+function checkPass(){
+    let p=document.getElementById("passInput").value;
+    if(p==="Cloud"){
+        document.getElementById("lockScreen").style.display="none";
+        document.body.style.overflow="auto";
+    } else {
+        let msg=document.getElementById("wrongMsg");
+        msg.style.display="block";
+        setTimeout(()=>{msg.style.display="none";},2000);
+    }
+}
+
+
+// NAVIGATION
+function show(id){
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+
+// CLICKER
+let score=0;
+function addScore(){
+    score++;
+    document.getElementById("score").innerText=score;
+}
+
+
+// CHECKERS
+const canvasC=document.getElementById("checkersBoard");
+const ctxC=canvasC.getContext("2d");
+const SIZE=8, TILE=60;
+let board=[], selected=null, turn="red", gameOver=false;
+
+
+function resetCheckers(){
+    board=[]; selected=null; turn="red"; gameOver=false;
+    for(let y=0;y<SIZE;y++){
+        board[y]=[];
+        for(let x=0;x<SIZE;x++){
+            if(y<3&&(x+y)%2) board[y][x]={color:"black",king:false};
+            else if(y>4&&(x+y)%2) board[y][x]={color:"red",king:false};
+            else board[y][x]=null;
+        }
+    }
+}
+function drawCheckers(){
+    if(!document.getElementById("checkers").classList.contains("active")) return;
+    ctxC.clearRect(0,0,480,480);
+    for(let y=0;y<SIZE;y++){
+        for(let x=0;x<SIZE;x++){
+            ctxC.fillStyle=(x+y)%2?"#444":"#ddd";
+            ctxC.fillRect(x*TILE,y*TILE,TILE,TILE);
+            let p=board[y][x];
+            if(p){
+                ctxC.beginPath();
+                ctxC.arc(x*TILE+30,y*TILE+30,22,0,Math.PI*2);
+                ctxC.fillStyle=p.color;
+                ctxC.fill();
+                if(p.king){
+                    ctxC.fillStyle="gold";
+                    ctxC.font="20px Arial";
+                    ctxC.fillText("K",x*TILE+22,y*TILE+36);
+                }
+            }
+        }
+    }
+    if(selected){
+        ctxC.strokeStyle="yellow";
+        ctxC.lineWidth=3;
+        ctxC.strokeRect(selected.x*TILE,selected.y*TILE,TILE,TILE);
+    }
+}
+
+
+function validMove(x1,y1,x2,y2){
+    let p=board[y1][x1];
+    if(!p||board[y2][x2]) return false;
+    let dx=x2-x1, dy=y2-y1, dir=p.color==="red"?-1:1;
+    if(p.king){
+        if(Math.abs(dx)===1&&Math.abs(dy)===1) return true;
+        if(Math.abs(dx)===2&&Math.abs(dy)===2){
+            let mid=board[y1+dy/2][x1+dx/2];
+            if(mid&&mid.color!==p.color) return "capture";
+        }
+    } else {
+        if(Math.abs(dx)===1&&dy===dir) return true;
+        if(Math.abs(dx)===2&&dy===dir*2){
+            let mid=board[y1+dy/2][x1+dx/2];
+            if(mid&&mid.color!==p.color) return "capture";
+        }
+    }
+    return false;
+}
+
+
+// CHECKERS CLICK HANDLER
+canvasC.addEventListener("click", e=>{
+    if(turn!=="red"||gameOver) return;
+    const rect=canvasC.getBoundingClientRect();
+    const x=Math.floor((e.clientX-rect.left)/TILE);
+    const y=Math.floor((e.clientY-rect.top)/TILE);
+    let piece=board[y][x];
+    if(selected){
+        let result=validMove(selected.x,selected.y,x,y);
+        if(result){
+            board[y][x]=board[selected.y][selected.x];
+            board[selected.y][selected.x]=null;
+            if(result==="capture") board[(y+selected.y)/2][(x+selected.x)/2]=null;
+            if(y===0) board[y][x].king=true;
+            selected=null; turn="black";
+            document.getElementById("turnText").innerText="AI Thinking...";
+            setTimeout(aiMove,400);
+        }
+    } else if(piece&&piece.color==="red") selected={x,y};
+});
+
+
+// CHECKERS AI
+function getAllMoves(color){
+    let moves=[];
+    for(let y=0;y<SIZE;y++){
+        for(let x=0;x<SIZE;x++){
+            let p=board[y][x];
+            if(!p||p.color!==color) continue;
+            for(let dy=-2;dy<=2;dy++){
+                for(let dx=-2;dx<=2;dx++){
+                    let nx=x+dx, ny=y+dy;
+                    if(nx>=0&&ny>=0&&nx<8&&ny<8){
+                        let v=validMove(x,y,nx,ny);
+                        if(v) moves.push({x,y,nx,ny,type:v});
+                    }
+                }
+            }
+        }
+    }
+    return moves;
+}
+
+
+function aiMove(){
+    let moves=getAllMoves("black");
+    if(moves.length===0){gameOver=true; document.getElementById("turnText").innerText="You Win!"; return;}
+    let capture=moves.filter(m=>m.type==="capture");
+    let move=capture.length>0?capture[Math.floor(Math.random()*capture.length)]:moves[Math.floor(Math.random()*moves.length)];
+    board[move.ny][move.nx]=board[move.y][move.x];
+    board[move.y][move.x]=null;
+    if(move.type==="capture") board[(move.ny+move.y)/2][(move.nx+move.x)/2]=null;
+    if(move.ny===7) board[move.ny][move.nx].king=true;
+    turn="red"; document.getElementById("turnText").innerText="Your Turn (Red)";
+}
+
+
+function loop(){ drawCheckers(); requestAnimationFrame(loop); }
+resetCheckers(); loop();
+</script>
+
+
+</body>
+</html>
